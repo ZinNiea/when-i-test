@@ -1,15 +1,6 @@
-import { choices } from './test-definition'
-import type { Answers, TestDefinition } from './test-definition'
+const attemptKey = 'when-i-attempt'
 
-export const attemptKey = 'when-i-attempt'
-
-export interface Attempt {
-  version: number
-  step: number
-  answers: Answers
-}
-
-export function loadAttempt(definition: TestDefinition): Attempt | null {
+function loadAttempt(definition) {
   try {
     const stored = localStorage.getItem(attemptKey)
     if (!stored) return null
@@ -27,7 +18,7 @@ export function loadAttempt(definition: TestDefinition): Attempt | null {
       return null
     }
 
-    const answers: Answers = {}
+    const answers = {}
     for (const [index, question] of definition.questions.entries()) {
       const storedScore = Object.hasOwn(attempt.answers, question.id)
         ? attempt.answers[question.id]
@@ -45,7 +36,7 @@ export function loadAttempt(definition: TestDefinition): Attempt | null {
   }
 }
 
-export function saveAttempt(attempt: Attempt): void {
+function saveAttempt(attempt) {
   try {
     localStorage.setItem(attemptKey, JSON.stringify(attempt))
   } catch {
@@ -53,7 +44,7 @@ export function saveAttempt(attempt: Attempt): void {
   }
 }
 
-export function clearAttempt(): void {
+function clearAttempt() {
   try {
     localStorage.removeItem(attemptKey)
   } catch {

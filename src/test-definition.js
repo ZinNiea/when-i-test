@@ -1,28 +1,12 @@
-export const choices = [
+const choices = [
   { score: 1, label: '전혀 그럴 것 같지 않다' },
   { score: 2, label: '별로 그럴 것 같지 않다' },
   { score: 3, label: '반반이다' },
   { score: 4, label: '조금 그럴 것 같다' },
   { score: 5, label: '매우 그럴 것 같다' },
-] as const
+]
 
-export type Score = (typeof choices)[number]['score']
-export type Answers = Partial<Record<string, Score>>
-
-export interface Question {
-  id: string
-  behaviorId: string
-  contextId: string
-  contextLabel: string
-  prompt: string
-}
-
-export interface TestDefinition {
-  version: number
-  questions: readonly [Question, ...Question[]]
-}
-
-export const testDefinition: TestDefinition = {
+const testDefinition = {
   version: 1,
   questions: [
     {

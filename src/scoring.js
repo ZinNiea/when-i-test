@@ -1,17 +1,4 @@
-import type { Answers, Score, TestDefinition } from './test-definition'
-
-interface SupportingAnswer {
-  questionId: string
-  score: Score
-}
-
-interface TestResult {
-  nickname: string
-  summary: string
-  supportingAnswers: SupportingAnswer[]
-}
-
-export function scoreTest(definition: TestDefinition, answers: Answers): TestResult {
+function scoreTest(definition, answers) {
   const supportingAnswers = definition.questions
     .filter((question) => question.behaviorId === 'first-suggestion')
     .map(({ id }) => {
