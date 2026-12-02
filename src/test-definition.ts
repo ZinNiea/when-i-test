@@ -30,7 +30,7 @@ export const testDefinition: TestDefinition = {
       behaviorId: 'first-suggestion',
       contextId: 'close-friends',
       contextLabel: '친한 친구와의 점심',
-      prompt: '친한 친구들과 점심을 먹으려는데 아무도 식당을 정하자고 나서지 않았어요. 내가 먼저 “역 앞에 있는 국숫집은 어때?”처럼 구체적인 제안을 할 것 같나요?',
+      prompt: '친한 친구들과 점심을 먹으려는데 아직 아무도 갈 식당을 제안하지 않았어요. 내가 먼저 “역 앞에 있는 국숫집은 어때?”처럼 구체적인 제안을 할 것 같나요?',
     },
     {
       id: 'new-group-route',
